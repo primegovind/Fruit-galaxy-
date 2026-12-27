@@ -12,15 +12,15 @@
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>Fruit Galaxy • Match-3 Puzzle</title>
-<link rel="stylesheet" href="style.css">
-<script src="engine.js" defer></script>
-<script src="game.js" defer></script>
-<script src="install.js" defer></script>
+<link rel="stylesheet" href="style.css?v=110">
+<script src="engine.js?v=110" defer></script>
+<script src="game.js?v=110" defer></script>
+<script src="install.js?v=110" defer></script>
 </head>
 <body>
 <main class="app">
  <section id="home" class="screen home">
-  <header class="home-top"><div class="brand"><img src="assets/icon-192.png" alt=""> <span>Fruit <b>Galaxy</b></span></div><button class="iconbtn" id="homeSound" title="Toggle sounds" aria-label="Toggle sounds">♫</button></header>
+  <header class="home-top"><div class="brand"><img src="assets/icon-192.png" alt=""> <span>Fruit <b>Galaxy</b></span></div><button class="iconbtn" id="homeSound" title="Music and sound effects" aria-label="Music and sound effects">♫</button></header>
   <div class="hero">
    <div class="orbit orbit1"></div><div class="orbit orbit2"></div>
    <span class="spark sp1">✦</span><span class="spark sp2">✧</span><span class="spark sp3">✦</span>
@@ -34,9 +34,9 @@
       <div><h2 id="installTitle">Install Fruit Galaxy</h2><p>Play offline on your phone.</p></div>
       <img src="assets/icon-192.png" alt="" width="44" height="44">
     </div>
-    <a class="apk-download" href="downloads/FruitGalaxy.apk" download="FruitGalaxy.apk" type="application/vnd.android.package-archive">
+    <a class="apk-download" href="downloads/FruitGalaxy.apk?v=110" download="FruitGalaxy_v1.1.apk" type="application/vnd.android.package-archive">
       <span class="apk-download-icon" aria-hidden="true">↓</span>
-      <span class="apk-download-label"><b>Download APK</b><small>Android 6.0+ · v1.0.0 · 390 KB</small></span>
+      <span class="apk-download-label"><b>Download APK</b><small>Android 6.0+ · v1.1.0 · 550 KB</small></span>
       <span class="apk-file" aria-hidden="true">.APK</span>
     </a>
     <div class="install-options">
@@ -52,19 +52,20 @@
     <p class="install-status" id="installStatus" aria-live="polite">APK is for Android. iPhone uses the web app.</p>
   </section>
   <div class="progress-card"><div><small>YOUR JOURNEY</small><strong id="journey">0 / 36 levels cleared</strong></div><div class="stars-count"><span>★</span> <b id="starTotal">0</b></div><div class="progress-track"><div id="progressBar"></div></div></div>
-  <div class="level-header"><h2>Choose a level</h2><span id="worldTitle">Orchard Nebula</span></div>
+  <div class="level-header"><h2>Choose a level</h2><span id="worldTitle" class="hard-legend">⚡ Hard every 5 levels</span></div>
   <div id="levels" class="levels"></div>
   <button class="text-btn" id="helpBtn">How to play</button>
  </section>
  <section id="game" class="screen game hidden">
-  <header class="game-top"><button class="iconbtn" id="backBtn" aria-label="Back to level map">‹</button><div><span class="eyebrow">ORCHARD NEBULA</span><h2>Level <span id="levelNum">1</span></h2></div><button class="iconbtn" id="gameSound" aria-label="Toggle sounds">♫</button></header>
+  <header class="game-top"><button class="iconbtn" id="backBtn" aria-label="Back to level map">‹</button><div><span class="eyebrow" id="levelKind">ORCHARD NEBULA</span><h2>Level <span id="levelNum">1</span></h2></div><button class="iconbtn" id="gameSound" aria-label="Music and sound effects">♫</button></header>
   <div class="hud"><div class="moves"><small>MOVES</small><strong id="moves">23</strong></div><div class="goal-panel"><small>COLLECT</small><div class="goals" id="goals"></div></div><div class="score"><small>SCORE</small><strong id="score">0</strong></div></div>
   <div class="star-meter"><div class="meter-fill" id="meter"></div><span style="left:33%">★</span><span style="left:66%">★</span><span style="left:96%">★</span></div>
-  <div class="board-wrap"><div id="combo" class="combo" aria-live="polite"></div><div class="board" id="board" role="grid" aria-label="Match fruits by tapping adjacent tiles or swiping"></div></div>
+  <div class="board-wrap"><div id="combo" class="combo" aria-live="polite"></div><div class="board" id="board" role="grid" aria-label="Match fruits by tapping adjacent tiles or swiping"></div><div id="particleLayer" class="particle-layer" aria-hidden="true"></div></div>
   <div class="tip" id="tip" aria-live="polite">Swipe or tap two neighboring fruits.</div>
   <footer class="tools"><button class="tool" id="hintBtn"><span class="tool-icon">✦</span><span><b>Hint</b><small>Find a match</small></span></button><button class="tool" id="shuffleBtn"><span class="tool-icon">⤨</span><span><b>Shuffle</b><small id="shuffleCount">1 available</small></span></button><button class="tool" id="restartBtn"><span class="tool-icon">↻</span><span><b>Restart</b><small>Try again</small></span></button></footer>
  </section>
  <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div id="modalIcon" class="modal-icon">✦</div><h2 id="modalTitle"></h2><div id="modalContent"></div><div id="modalButtons"></div></div></div>
+ <div id="celebration" class="celebration" aria-hidden="true"></div>
  <noscript>This game requires JavaScript.</noscript>
 </main>
 </body>

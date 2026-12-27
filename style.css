@@ -7,3 +7,49 @@
 .install-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.install-option{display:flex;align-items:center;gap:8px;padding:11px 8px;border:1px solid #ffffff25;background:#ffffff0c;border-radius:12px;text-align:left;min-width:0}.install-option:active{background:#ffffff1c}.install-platform{display:grid;place-items:center;border-radius:9px;background:#94eeb91c;color:#9df0c4;flex:0 0 28px;height:28px;font-size:19px;font-weight:900}.install-option:last-child .install-platform{color:#e1c0ff;background:#d2b4f21a}.install-option b{display:block;font-size:14px;line-height:1.2}.install-option small{display:block;font-size:10px;color:#c6b5e3;margin-top:3px;line-height:1.2}.install-status{font-size:11px;color:#c1b0de;margin:11px 0 0;text-align:center}.install-instructions{font-size:15px;color:#ded0ed;text-align:left;line-height:1.55}.install-instructions li{padding-left:3px;margin:7px 0}.install-instructions strong{color:#fff}
 @media(max-width:350px){.install-option{gap:4px;padding:9px 6px}.install-option b{font-size:12px}.install-platform{flex-basis:24px;height:24px}}
 .apk-download{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(111deg,#a8f2b4,#5bd7b4);border-radius:13px;padding:12px 13px;margin:2px 0 10px;text-decoration:none;color:#183c37;box-shadow:0 3px 0 #288b85;min-height:62px;transition:transform .15s,box-shadow .15s}.apk-download:active{transform:translateY(2px);box-shadow:0 1px 0 #288b85}.apk-download:focus-visible{outline:3px solid #fff2a3;outline-offset:2px}.apk-download-icon{font-size:25px;font-weight:900;background:#23514b20;border-radius:10px;width:37px;height:37px;display:grid;place-items:center;flex:none}.apk-download-label{flex:1;min-width:0}.apk-download-label b{display:block;font-size:16px;font-weight:900;line-height:1.18}.apk-download-label small{font-size:11px;color:#244c46;font-weight:700;display:block;line-height:1.5;white-space:normal}.apk-file{font-size:12px;font-weight:800;color:#244c46;background:#215e4c1d;padding:6px 8px;border-radius:7px;flex:none}.install-option b{font-size:13px}
+/* Galaxy update: animated ambience, match feedback and recurring hard challenges. */
+.app:before{animation:galaxy-drift 28s linear infinite;opacity:.48}
+.app:after{content:"";position:absolute;inset:-12% -15% 30%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 25% 30%,#9158c22b 0,transparent 50%),radial-gradient(ellipse at 82% 65%,#5a91c723 0,transparent 45%);animation:aurora-drift 11s ease-in-out infinite;transform-origin:center}
+.hero-art img{animation:float-fruit 3.6s ease-in-out infinite}
+.hero-art .hero-orange{animation-delay:-1.2s}.hero-art .hero-plum{animation-delay:-.6s}.hero-art .hero-star{animation-delay:-2s}
+.orbit1{animation:orbit-glow 4s ease-in-out infinite}.orbit2{animation:orbit-glow 4s -2s ease-in-out infinite}
+.spark{animation:twinkle 2.8s ease-in-out infinite}.sp2{animation-delay:-1s}.sp3{animation-delay:-1.8s}
+.level-header .hard-legend{color:#f7cc8c;font-weight:750;font-size:11px}
+.level.hard{border-color:#ffc37689;background:linear-gradient(145deg,#75513f,#4c3459);box-shadow:0 3px 0 #4a2838;gap:0}
+.level.hard.current{background:linear-gradient(150deg,#ffde8d,#f6b36e);color:#412c33;box-shadow:0 3px 0 #ae674e;border-color:#ffecab}
+.level.hard:disabled{opacity:.7;border-color:#c58b5959}.level-mode{color:#ffe3a7;font-size:8px;font-weight:950;line-height:.95;letter-spacing:.3px;margin:0 0 2px}
+.level.hard.current .level-mode{color:#5f3834}.level.hard .lock,.level.hard .level-stars{font-size:9px}
+.hard-game .game-top .eyebrow{color:#ffd07f;text-shadow:0 0 12px #f7b5658a}
+.hard-game .board{border-color:#ffba657d;box-shadow:0 9px 0 #120a28,0 0 24px #f6a7591c,0 12px 22px #0805167c}
+.hard-game .moves{background:linear-gradient(145deg,#6b424f,#3c284e);border-color:#dc976d5e}
+.moves .low-moves{color:#ff97a7;animation:warning-glow 1.2s infinite}.goals.three{gap:3px}.goals.three .goal{gap:0;font-size:15px}.goals.three .goal img{width:27px;height:27px}
+.tile{transition:background .12s,box-shadow .12s,filter .12s}
+.tile.special:after{animation:special-glow 1.7s ease-in-out infinite}
+.tile.pop img{animation:pop-bright .25s ease-out forwards}
+.tile.fall img{animation:fall-in .28s cubic-bezier(.12,.67,.56,1.13) both}
+.board.blast{animation:board-blast .4s ease-out}
+.board.shake{animation:board-shake .25s ease-out}
+.particle-layer{position:absolute;z-index:9;inset:0;overflow:hidden;pointer-events:none;border-radius:21px}
+.fruit-particle{position:absolute;display:block;width:var(--size);height:var(--size);background:var(--spark);border-radius:50%;box-shadow:0 0 9px var(--spark);transform:translate(-50%,-50%);animation:particle-out .53s ease-out both;will-change:transform,opacity}
+.star-particle{clip-path:polygon(50% 0%,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0% 50%,38% 36%);border-radius:0}
+.celebration{position:absolute;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.confetti{position:fixed;left:var(--x);top:7%;width:7px;height:12px;background:var(--spark);border-radius:2px;box-shadow:0 0 9px var(--spark);animation:celebrate-fall 1.55s var(--delay) ease-in both;opacity:0}
+.twinkle-confetti{height:12px;width:12px;border-radius:0;clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%)}
+.dialog{animation:dialog-enter .26s cubic-bezier(.2,.7,.3,1.2) both}.modal-icon{animation:modal-spark 2s ease-in-out infinite}
+@keyframes float-fruit{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes galaxy-drift{to{background-position:94px 137px,147px -161px,-109px 191px}}
+@keyframes aurora-drift{0%,100%{transform:translate(-2%,-1%) scale(1)}50%{transform:translate(3%,2%) scale(1.07)}}
+@keyframes orbit-glow{0%,100%{opacity:.6}50%{opacity:1;border-color:#e1c4fa62}}
+@keyframes twinkle{0%,100%{opacity:.48;scale:.8}50%{opacity:1;scale:1.18}}
+@keyframes warning-glow{50%{text-shadow:0 0 15px #ff8295}}
+@keyframes special-glow{50%{box-shadow:0 0 12px #ffe794,inset 0 0 8px #ffd86e;border-color:#fff9d5}}
+@keyframes pop-bright{0%{transform:scale(1);opacity:1}39%{transform:scale(1.27) rotate(5deg);filter:brightness(1.75) drop-shadow(0 0 8px #fff6af)}100%{transform:scale(.05) rotate(-9deg);opacity:0}}
+@keyframes fall-in{from{transform:translateY(calc(var(--fall)*-100%));opacity:.65}78%{transform:translateY(3%);opacity:1}to{transform:translateY(0);opacity:1}}
+@keyframes board-blast{0%{filter:brightness(1)}35%{filter:brightness(1.22);box-shadow:0 0 25px #ffdf8f6c}100%{filter:brightness(1)}}
+@keyframes board-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+@keyframes particle-out{0%{transform:translate(-50%,-50%) scale(.65);opacity:1}20%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(.15);opacity:0}}
+@keyframes celebrate-fall{0%{transform:translate(0,-25px) rotate(0);opacity:0}8%{opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),75svh) rotate(var(--spin));opacity:0}}
+@keyframes dialog-enter{from{transform:translateY(12px) scale(.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes modal-spark{50%{scale:1.07;text-shadow:0 0 24px #ffd975aa}}
+@media(max-width:350px){.goals.three .goal img{width:22px;height:22px}.goals.three .goal{font-size:13px}.level-mode{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.app:before,.app:after,.hero-art img,.orbit,.spark,.tile.special:after,.moves .low-moves,.dialog,.modal-icon{animation:none!important}}

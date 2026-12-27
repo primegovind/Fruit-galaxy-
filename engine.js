@@ -67,9 +67,21 @@ function drop(b,random=Math.random){
  return falls;
 }
 function level(n){
- const targets=[{t:(n*5+1)%TYPES,n:12+Math.min(15,Math.floor(n/3)*2)}];
- if(n>=5)targets.push({t:(targets[0].t+2+(n%3))%TYPES,n:10+Math.min(16,Math.floor(n/4)*2)});
- return {n,moves:n<=3?23:Math.max(23,27-Math.floor(n/10)),targets,stars:[1800+n*100,3400+n*140,5200+n*200]}
+ const hard=n%5===0;
+ const targets=[{t:(n*5+1)%TYPES,n:12+Math.min(12,Math.floor(n/4)*2)}];
+ if(n>=5)targets.push({t:(targets[0].t+2+(n%3))%TYPES,n:10+Math.min(10,Math.floor(n/5)*2)});
+ let moves=n<=3?23:27+Math.floor(n/12);
+ if(hard){
+  moves=Math.min(24,18+Math.floor(n/5));
+  targets[0].n+=2;targets[1].n+=2;
+  // Later challenges add a third collection target; board is always generated playable.
+  if(n>=20) {
+   const t=Array.from({length:TYPES},(_,i)=>(targets[0].t+i+1)%TYPES).find(t=>targets.every(g=>g.t!==t));
+   targets[0].n-=3; targets[1].n-=3;
+   targets.push({t,n:8+Math.floor(n/12)});
+  }
+ }
+ return {n,hard,moves,targets,stars:[1800+n*100+(hard?250:0),3400+n*140+(hard?450:0),5200+n*200+(hard?700:0)]}
 }
 const api={W,H,N,TYPES,newTile,clone,swap,adjacent,runs,possible,generate,resolve,drop,level};
 if(typeof module!=='undefined')module.exports=api;else root.FruitEngine=api;
