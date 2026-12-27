@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#20123d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fruit Galaxy">
+<meta name="description" content="Fruit Galaxy: a cosmic match-3 puzzle adventure. Swap fruits, make cosmic combos and explore 36 levels.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Fruit Galaxy • Match-3 Puzzle</title>
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="game.js" defer></script>
+<script src="install.js" defer></script>
+</head>
+<body>
+<main class="app">
+ <section id="home" class="screen home">
+  <header class="home-top"><div class="brand"><img src="assets/icon-192.png" alt=""> <span>Fruit <b>Galaxy</b></span></div><button class="iconbtn" id="homeSound" title="Toggle sounds" aria-label="Toggle sounds">♫</button></header>
+  <div class="hero">
+   <div class="orbit orbit1"></div><div class="orbit orbit2"></div>
+   <span class="spark sp1">✦</span><span class="spark sp2">✧</span><span class="spark sp3">✦</span>
+   <div class="hero-art" aria-hidden="true"><img class="hero-plum" src="assets/plum.png" alt=""><img class="hero-orange" src="assets/orange.png" alt=""><img class="hero-berry" src="assets/berry.png" alt=""><img class="hero-star" src="assets/starfruit.png" alt=""></div>
+   <div class="hero-caption">MATCH. BLAST. EXPLORE.</div>
+   <h1>Fruit <span>Galaxy</span></h1><p>A little fruit. A universe of puzzles.</p>
+   <button class="primary" id="playBtn"><span>Play level <b id="currentLevel">1</b></span><span class="play-icon">▶</span></button>
+  </div>
+  <section class="install-card" id="installPanel" aria-labelledby="installTitle">
+    <div class="install-heading">
+      <div><h2 id="installTitle">Install Fruit Galaxy</h2><p>Play offline on your phone.</p></div>
+      <img src="assets/icon-192.png" alt="" width="44" height="44">
+    </div>
+    <a class="apk-download" href="downloads/FruitGalaxy.apk" download="FruitGalaxy.apk" type="application/vnd.android.package-archive">
+      <span class="apk-download-icon" aria-hidden="true">↓</span>
+      <span class="apk-download-label"><b>Download APK</b><small>Android 6.0+ · v1.0.0 · 390 KB</small></span>
+      <span class="apk-file" aria-hidden="true">.APK</span>
+    </a>
+    <div class="install-options">
+      <button class="install-option" id="installAndroid">
+        <span class="install-platform" aria-hidden="true">↓</span>
+        <span><b>Android web app</b><small>Install from browser</small></span>
+      </button>
+      <button class="install-option" id="installIOS">
+        <span class="install-platform" aria-hidden="true">+</span>
+        <span><b>iPhone / iPad</b><small>Add to Home Screen</small></span>
+      </button>
+    </div>
+    <p class="install-status" id="installStatus" aria-live="polite">APK is for Android. iPhone uses the web app.</p>
+  </section>
+  <div class="progress-card"><div><small>YOUR JOURNEY</small><strong id="journey">0 / 36 levels cleared</strong></div><div class="stars-count"><span>★</span> <b id="starTotal">0</b></div><div class="progress-track"><div id="progressBar"></div></div></div>
+  <div class="level-header"><h2>Choose a level</h2><span id="worldTitle">Orchard Nebula</span></div>
+  <div id="levels" class="levels"></div>
+  <button class="text-btn" id="helpBtn">How to play</button>
+ </section>
+ <section id="game" class="screen game hidden">
+  <header class="game-top"><button class="iconbtn" id="backBtn" aria-label="Back to level map">‹</button><div><span class="eyebrow">ORCHARD NEBULA</span><h2>Level <span id="levelNum">1</span></h2></div><button class="iconbtn" id="gameSound" aria-label="Toggle sounds">♫</button></header>
+  <div class="hud"><div class="moves"><small>MOVES</small><strong id="moves">23</strong></div><div class="goal-panel"><small>COLLECT</small><div class="goals" id="goals"></div></div><div class="score"><small>SCORE</small><strong id="score">0</strong></div></div>
+  <div class="star-meter"><div class="meter-fill" id="meter"></div><span style="left:33%">★</span><span style="left:66%">★</span><span style="left:96%">★</span></div>
+  <div class="board-wrap"><div id="combo" class="combo" aria-live="polite"></div><div class="board" id="board" role="grid" aria-label="Match fruits by tapping adjacent tiles or swiping"></div></div>
+  <div class="tip" id="tip" aria-live="polite">Swipe or tap two neighboring fruits.</div>
+  <footer class="tools"><button class="tool" id="hintBtn"><span class="tool-icon">✦</span><span><b>Hint</b><small>Find a match</small></span></button><button class="tool" id="shuffleBtn"><span class="tool-icon">⤨</span><span><b>Shuffle</b><small id="shuffleCount">1 available</small></span></button><button class="tool" id="restartBtn"><span class="tool-icon">↻</span><span><b>Restart</b><small>Try again</small></span></button></footer>
+ </section>
+ <div class="modal hidden" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div id="modalIcon" class="modal-icon">✦</div><h2 id="modalTitle"></h2><div id="modalContent"></div><div id="modalButtons"></div></div></div>
+ <noscript>This game requires JavaScript.</noscript>
+</main>
+</body>
+</html>
